@@ -1,0 +1,195 @@
+/* Volunteer Dashboard Custom Styles */
+:root {
+    --sidebar-width: 260px;
+    --primary-color: #2d5a27;
+    --secondary-bg: #f8f9fa;
+    --card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --transition-speed: 0.3s;
+}
+
+body {
+    background-color: #f4f7f6;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    width: var(--sidebar-width);
+    min-height: 100vh;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transition: all var(--transition-speed);
+    z-index: 1050;
+    overflow-y: auto;
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+#sidebar .sidebar-heading {
+    padding: 1.5rem 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+#sidebar .nav-link {
+    color: #555;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+}
+
+#sidebar .nav-link:hover, #sidebar .nav-link.active {
+    background: rgba(45, 90, 39, 0.08); /* Primary color with opacity */
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+#sidebar .nav-link i {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main Content Area */
+#wrapper {
+    display: flex;
+    width: 100%;
+}
+
+#page-content-wrapper {
+    margin-left: var(--sidebar-width);
+    width: 100%;
+    transition: all var(--transition-speed);
+}
+
+/* Stats Cards */
+.stat-card {
+    background: white;
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); /* Soft shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.stat-title {
+    color: #6c757d;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    color: #2d3748;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Table Styling */
+.custom-table {
+    width: 100%;
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    padding: 0; /* Let table fill it */
+}
+
+.custom-table thead th {
+    background: #f8f9fa;
+    border-bottom: 1px solid #edf2f7;
+    color: #718096;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+}
+
+.custom-table tbody td {
+    background: white;
+    border-bottom: 1px solid #edf2f7;
+    padding: 1.25rem 1.5rem;
+    vertical-align: middle;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.custom-table tbody tr:hover td {
+    background-color: #fcfcfc;
+}
+
+/* Badges */
+.badge-soft-success {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+}
+
+.badge-soft-warning {
+    background: rgba(255, 193, 7, 0.1);
+    color: #ffc107;
+}
+
+.badge-soft-info {
+    background: rgba(23, 162, 184, 0.1);
+    color: #17a2b8;
+}
+
+
+
+@media (max-width: 991.98px) {
+    #sidebar { 
+        margin-left: calc(-1 * var(--sidebar-width)); 
+    }
+    #page-content-wrapper { 
+        margin-left: 0; 
+    }
+    #wrapper.toggled #sidebar { 
+        margin-left: 0; 
+    }
+    #wrapper.toggled #page-content-wrapper { 
+        margin-left: 0; /* Ensures overlay behavior if desired, or push */
+    }
+    
+    /* When toggled, add an overlay effect if needed, but for now simple push/slide */
+}

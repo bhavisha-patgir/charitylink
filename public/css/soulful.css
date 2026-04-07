@@ -1,0 +1,342 @@
+/* 
+  Soulful Design System for CharityLink
+  Expresses Love, Kindness, Trust, Happiness, Respect, and Hope.
+*/
+
+:root {
+    /* Palette: Warm & Emotional */
+    --soul-peach: #FFF1EB;
+    --soul-beige: #F9F5F0;
+    --soul-lavender: #F3EDFF;
+    --soul-coral: #FF8E7E;
+    --soul-gold: #D4AF37;
+    --soul-gold-soft: #F4E8C1;
+    --soul-text-deep: #4A3E3E;
+    --soul-text-muted: #8E7E7E;
+    --soul-white: #FFFFFF;
+
+    /* Gradients */
+    --soul-gradient-warm: linear-gradient(135deg, #FF8E7E 0%, #FFB6A3 100%);
+    --soul-gradient-soft: linear-gradient(135deg, #FFF1EB 0%, #F3EDFF 100%);
+    --soul-gradient-morning: linear-gradient(135deg, #FFF9F7 0%, #F4E8C1 100%);
+
+    /* Curves & Radii */
+    --soul-radius-sm: 12px;
+    --soul-radius-md: 24px;
+    --soul-radius-lg: 48px;
+    --soul-radius-pill: 100px;
+
+    /* Shadows */
+    --soul-shadow-soft: 0 10px 40px rgba(74, 62, 62, 0.05);
+    --soul-shadow-warm: 0 15px 45px rgba(255, 142, 126, 0.15);
+    --soul-shadow-premium: 0 20px 60px rgba(74, 62, 62, 0.1);
+
+    /* Internal Sidebar Tokens */
+    --soul-sidebar-bg: #FFFFFF;
+    --soul-sidebar-active-bg: var(--soul-peach);
+    --soul-sidebar-active-text: var(--soul-coral);
+    --soul-sidebar-gradient: linear-gradient(180deg, #FFFFFF 0%, #FFF9F7 100%);
+    --soul-sidebar-link-hover: #FDF2F0;
+}
+
+/* Global Utilities */
+.fw-800 {
+    font-weight: 800;
+}
+
+.fw-700 {
+    font-weight: 700;
+}
+
+.fw-600 {
+    font-weight: 600;
+}
+
+.ls-tight {
+    letter-spacing: -0.5px;
+}
+
+.fw-500 {
+    font-weight: 500;
+}
+
+.ls-1 {
+    letter-spacing: 1px;
+}
+
+.py-6 {
+    padding-top: 140px !important;
+    padding-bottom: 140px !important;
+}
+
+.text-soul-deep {
+    color: var(--soul-text-deep);
+}
+
+.text-soul-muted {
+    color: var(--soul-text-muted);
+}
+
+.text-soul-coral {
+    color: var(--soul-coral);
+}
+
+.bg-soul-coral {
+    background-color: var(--soul-coral) !important;
+}
+
+.text-soul-gold {
+    color: var(--soul-gold);
+}
+
+.bg-soul-peach {
+    background-color: var(--soul-peach);
+}
+
+.bg-soul-beige {
+    background-color: var(--soul-beige);
+}
+
+.bg-soul-lavender {
+    background-color: var(--soul-lavender);
+}
+
+body {
+    background-color: var(--soul-beige);
+    color: var(--soul-text-deep);
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* Elegant Utilities */
+.drop-shadow-sm {
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.soul-card {
+    background: var(--soul-white);
+    border-radius: var(--soul-radius-md);
+    box-shadow: var(--soul-shadow-soft);
+    border: none;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.soul-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(74, 62, 62, 0.08);
+}
+
+.btn-soul-primary {
+    background: var(--soul-gradient-warm);
+    color: white !important;
+    border: none;
+    border-radius: var(--soul-radius-pill);
+    padding: 14px 36px;
+    font-weight: 600;
+    box-shadow: var(--soul-shadow-warm);
+    transition: all 0.3s ease;
+}
+
+.btn-soul-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(255, 142, 126, 0.3);
+}
+
+.btn-soul-outline {
+    background: transparent;
+    color: var(--soul-coral) !important;
+    border: 2px solid var(--soul-peach);
+    border-radius: var(--soul-radius-pill);
+    padding: 12px 34px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-soul-outline:hover {
+    border-color: var(--soul-coral);
+    background: var(--soul-peach);
+}
+
+/* Fluid Sections */
+.fluid-section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.curve-divider {
+    position: absolute;
+    width: 100%;
+    height: 100px;
+}
+
+.curve-down {
+    border-bottom-left-radius: 50% 100%;
+    border-bottom-right-radius: 50% 100%;
+}
+
+.curve-up {
+    border-top-left-radius: 50% 100%;
+    border-top-right-radius: 50% 100%;
+}
+
+/* Animations */
+.soul-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    filter: blur(10px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.soul-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+/* Glass Effect */
+.soul-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Typography Enhancements */
+.text-soul-muted {
+    color: var(--soul-text-muted);
+}
+
+.text-soul-coral {
+    color: var(--soul-coral);
+}
+
+.text-soul-gold {
+    color: var(--soul-gold);
+}
+
+.pill-tag {
+    background: var(--soul-lavender);
+    color: #6C5CE7;
+    padding: 6px 18px;
+    border-radius: var(--soul-radius-pill);
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+/* Form Elements */
+.soul-input-group {
+    background: var(--soul-beige);
+    border-radius: 15px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.soul-input-group:focus-within {
+    background: white;
+    border-color: var(--soul-coral);
+    box-shadow: 0 5px 15px rgba(255, 142, 126, 0.1);
+}
+
+.soul-input {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--soul-text-deep);
+    font-weight: 500;
+}
+
+/* Component: Tables */
+.soul-table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.soul-table thead th {
+    border: none;
+    color: var(--soul-text-muted);
+}
+
+.soul-table tbody td {
+    border: none;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+/* Component: Soul Buttons */
+.btn-soul {
+    background: var(--soul-gradient-warm);
+    color: white !important;
+    border-radius: 20px;
+    font-weight: 800;
+    padding: 12px 30px;
+    border: none;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+}
+
+.btn-soul:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 142, 126, 0.2);
+}
+
+.btn-soul-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--soul-beige);
+    color: var(--soul-coral);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-soul-icon:hover {
+    background: var(--soul-coral);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes soulPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 142, 126, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(255, 142, 126, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(255, 142, 126, 0);
+    }
+}
+
+.pulse-soul {
+    animation: soulPulse 2s infinite;
+}
